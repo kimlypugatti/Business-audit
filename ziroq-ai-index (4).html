@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070B14">
+<title>Ziroq AI — 6-Pillar Competitive Revenue X-Ray</title>
+<style>
+:root{--bg:#070B14;--card:#0F1624;--cyan:#00E5FF;--red:#FF3B30;--green:#25D366;--muted:#8C9AAF;--line:#202D40;--white:#F4F8FF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);font:15px/1.5 Arial,Helvetica,sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.wrap{width:min(1080px,100%);margin:auto;padding:22px 16px 50px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px;flex-wrap:wrap}
+.brand{font-size:25px;font-weight:900;letter-spacing:2px}
+.brand span{color:var(--cyan)}
+.badge{border:1px solid var(--cyan);color:var(--cyan);border-radius:30px;padding:6px 10px;font-size:10px;font-weight:800;letter-spacing:1px}
+h1{font-size:clamp(27px,5vw,43px);line-height:1.1;margin:12px 0}
+h2{font-size:19px;margin:0 0 15px}
+h3{font-size:14px;margin:0 0 8px}
+p{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:19px;margin:16px 0}
+.intro{margin-bottom:24px}
+.intro p{max-width:650px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+label{font-size:12px;font-weight:700;color:#C6D2E2}
+input,select{width:100%;background:#080F1C;border:1px solid #29384D;border-radius:9px;padding:13px;color:var(--white);outline:none}
+input:focus,select:focus{border-color:var(--cyan)}
+.hint{font-size:11px;color:var(--muted)}
+.primary{width:100%;border:0;border-radius:10px;background:var(--cyan);color:#001219;font-weight:900;padding:15px;margin-top:17px;letter-spacing:.4px}
+.primary:disabled{opacity:.5;cursor:wait}
+.terminal{background:#03070D;border:1px solid #1A2B3D;border-radius:10px;padding:14px;height:190px;overflow:auto;color:#7DEBBA;font:12px/1.7 monospace;white-space:pre-wrap}
+.terminal .dim{color:#718399}
+.hidden{display:none!important}
+.status{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin:12px 0}
+.dot{height:8px;width:8px;background:var(--green);border-radius:50%}
+.results{display:none}
+.summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.metric{background:#080F1C;border:1px solid var(--line);border-radius:10px;padding:13px}
+.metric small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.7px}
+.metric strong{display:block;font-size:clamp(19px,4vw,27px);margin-top:5px}
+.red{color:var(--red)!important}
+.cyan{color:var(--cyan)!important}
+.green{color:var(--green)!important}
+.player{overflow:hidden;padding:0}
+.player-head{padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.player-screen{min-height:340px;background:radial-gradient(ellipse at 50% 0%,#12283A,#080E19 70%);padding:20px;display:flex;flex-direction:column;justify-content:center}
+.scene{display:none}
+.scene.active{display:block}
+.scene-kicker{color:var(--cyan);font:11px monospace;letter-spacing:1.4px;margin-bottom:10px}
+.scene-title{font-size:clamp(23px,5vw,34px);font-weight:900;line-height:1.15;margin-bottom:15px}
+.scene-copy{color:#B7C5D6;max-width:650px}
+.progress-track{height:4px;background:#243348}
+.progress-fill{height:4px;background:var(--cyan);width:0;transition:width .2s linear}
+.player-controls{padding:13px 17px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.small-btn,.tab{background:#101C2B;border:1px solid #2A3B50;color:var(--white);border-radius:7px;padding:8px 11px;font-size:11px}
+.small-btn:hover,.tab.active{border-color:var(--cyan);color:var(--cyan)}
+.timer{font:12px monospace;color:var(--muted);margin-right:auto}
+.scene-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:0 15px 15px}
+.tab{padding:9px 5px}
+.tab span{display:block;color:var(--muted);font-size:9px;margin-top:2px}
+.screenshot{width:100%;max-height:200px;object-fit:contain;border:1px solid var(--line);border-radius:8px;background:#050A12;margin:8px 0}
+.tech-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.tech{background:#091321;border:1px solid var(--line);padding:9px;border-radius:8px;font-size:11px;display:flex;justify-content:space-between;gap:8px}
+.active-tag{color:var(--green);font-weight:800}
+.missing-tag{color:var(--red);font-weight:800}
+.score-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.score-item{background:#091321;border:1px solid var(--line);border-radius:8px;padding:10px}
+.score-item small{display:block;color:var(--muted);font-size:10px;min-height:27px}
+.score-item strong{font-size:23px}
+.bar{height:6px;background:#263448;border-radius:9px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--cyan);width:0}
+.compare{margin-top:14px}
+.compare-row{display:grid;grid-template-columns:85px 1fr 35px;gap:8px;align-items:center;font-size:11px;margin:8px 0}
+.compare-row .bar{margin:0}
+.compare-row .bar i{background:var(--green)}
+.leak-number{font-size:clamp(35px,8vw,60px);font-weight:900;line-height:1.1;color:var(--red);letter-spacing:-2px}
+.prescription{border-left:3px solid var(--cyan);padding:12px 14px;background:#091321;border-radius:0 8px 8px 0;color:#D5E3F2}
+.actions{display:grid;gap:10px;margin-top:14px}
+.action{display:block;text-align:center;text-decoration:none;padding:15px;border-radius:10px;font-weight:900}
+.whatsapp{background:var(--green);color:#05210E}
+.email{border:1px solid var(--cyan);color:var(--cyan);background:transparent}
+.critical{border:1px solid #63312E;background:#1B1116;border-radius:9px;padding:12px;margin-top:14px}
+.critical strong{color:var(--red)}
+.note{font-size:11px;color:var(--muted);margin-top:12px}
+footer{text-align:center;color:#65748A;font-size:11px;margin-top:30px}
+@media(max-width:600px){.wrap{padding:17px 12px 35px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.summary-grid{grid-template-columns:1fr 1fr}.summary-grid .metric:last-child{grid-column:1/-1}.score-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.player-screen{min-height:390px;padding:16px}.scene-tabs{gap:4px;padding-left:9px;padding-right:9px}.tab{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand">ZIROQ <span>AI</span></div><div class="badge">6-PILLAR COMPETITIVE X-RAY</div></header>
+<section class="intro"><div class="scene-kicker">BUSINESS INTELLIGENCE / REVENUE DIAGNOSTICS</div><h1>Find the systems<br><span class="cyan">costing you revenue.</span></h1><p>Run a technology and conversion scan, compare your digital infrastructure, and identify your most important improvement opportunity.</p></section>
+<section class="card"><h2>Business scan configuration</h2><form id="scanForm"><div class="form-grid">
+<div class="field full"><label for="website">Business Website URL</label><input id="website" type="text" placeholder="yourbusiness.com" required autocomplete="url"></div>
+<div class="field full"><label for="social">Primary Social Handle</label><input id="social" type="text" placeholder="@yourhandle (Instagram/TikTok)"><span class="hint">Enter a handle if your business has an active primary social account.</span></div>
+<div class="field full"><label for="competitor">Top Competitor Website URL (Optional)</label><input id="competitor" type="text" placeholder="competitor.com"></div>
+<div class="field"><label for="revenue">Current Monthly Revenue (USD)</label><input id="revenue" type="number" min="0" step="100" value="10000" required></div>
+<div class="field"><label for="response">Average Lead Response Time</label><select id="response"><option value="fast">Under 5 minutes (Automated)</option><option value="medium">15 to 60 minutes (Manual)</option><option value="slow" selected>1 to 24+ hours (Delayed)</option></select></div>
+</div><button class="primary" id="runBtn" type="submit">RUN COMPETITIVE 6-PILLAR X-RAY →</button></form></section>
+<section class="card hidden" id="terminalCard"><h2>Live diagnostic terminal</h2><div class="status"><span class="dot"></span><span id="scanStatus">Preparing scan...</span></div><div class="terminal" id="terminal" aria-live="polite"></div></section>
+<section class="results" id="results">
+<div class="card"><div class="scene-kicker">SCAN COMPLETE / EXECUTIVE SUMMARY</div><h2>Your revenue exposure overview</h2><div class="summary-grid"><div class="metric"><small>Business score</small><strong class="cyan" id="overallScore">—</strong></div><div class="metric"><small>Competitor score</small><strong id="competitorScore">N/A</strong></div><div class="metric"><small>Critical revenue leak</small><strong class="red" id="weakestName">—</strong></div></div><div class="critical"><strong>#1 Critical Revenue Leak:</strong> <span id="criticalText">—</span></div><p class="note">Scores are heuristic indicators based on publicly detectable website signals and the inputs provided. They are not verified business performance measurements.</p></div>
+<div class="card player"><div class="player-head"><div><div class="scene-kicker">ZIROQ AI / EXECUTIVE BRIEFING</div><h2 style="margin:0">Your 24-second X-Ray</h2></div><span class="badge">4 SCENES</span></div>
+<div class="player-screen">
+<div class="scene active" data-scene="0"><div class="scene-kicker">SCENE 01 / 00:00–00:06</div><div class="scene-title">Your digital infrastructure, scanned.</div><p class="scene-copy" id="scene1copy">Review the detected technology signals on your website.</p><img class="screenshot hidden" id="siteShot" alt="Website mobile screenshot"><div class="tech-grid" id="techBadges"></div></div>
+<div class="scene" data-scene="1"><div class="scene-kicker">SCENE 02 / 00:06–00:12</div><div class="scene-title">Six pillars. One critical gap.</div><div class="score-grid" id="scoreGrid"></div><div class="compare" id="comparison"></div></div>
+<div class="scene" data-scene="2"><div class="scene-kicker">SCENE 03 / 00:12–00:18</div><div class="scene-title">Modelled revenue exposure</div><p class="scene-copy">An illustrative estimate based on your weakest pillar score and the monthly revenue you entered.</p><div class="leak-number" id="monthlyLeak">$—</div><div style="font-weight:800;color:var(--red)">ESTIMATED MONTHLY EXPOSURE</div><div style="margin-top:20px;font-size:13px;color:var(--muted)">Annualised estimate</div><div class="leak-number" style="font-size:clamp(27px,6vw,43px)" id="annualLeak">$—</div></div>
+<div class="scene" data-scene="3"><div class="scene-kicker">SCENE 04 / 00:18–00:24</div><div class="scene-title">Your prescribed Ziroq AI system.</div><p class="scene-copy">Priority improvement for your lowest-scoring pillar:</p><div class="prescription" id="prescription"></div><p class="note">Recommended next step: validate the findings, then prioritise implementation based on your actual business workflow.</p></div>
+</div><div class="progress-track"><div class="progress-fill" id="progress"></div></div><div class="player-controls"><button class="small-btn" id="replayBtn" type="button">↻ Replay</button><button class="small-btn" id="voiceBtn" type="button">Voiceover: OFF</button><span class="timer" id="timer">0:00 / 0:24</span><button class="small-btn" id="pauseBtn" type="button">Pause</button></div><div class="scene-tabs"><button class="tab active" data-tab="0" type="button">01 <span>Website</span></button><button class="tab" data-tab="1" type="button">02 <span>Pillars</span></button><button class="tab" data-tab="2" type="button">03 <span>Exposure</span></button><button class="tab" data-tab="3" type="button">04 <span>Prescription</span></button></div></div>
+<div class="actions"><a class="action whatsapp" id="whatsappBtn" target="_blank" rel="noopener noreferrer">Chat With Me on WhatsApp →</a><a class="action email" id="emailBtn" target="_blank" rel="noopener noreferrer">Contact Me via Email →</a></div>
+<p class="note">Revenue exposure is a modelled scenario, not a confirmed loss or guarantee of recoverable revenue. Website scans may be limited by site security, proxy availability, or browser restrictions.</p>
+</section><footer>ZIROQ AI · 6-PILLAR COMPETITIVE REVENUE X-RAY</footer>
+</div>
+<script>
+"use strict";
+const WHATSAPP_NUMBER="2349015161737";
+const EMAIL_PAGE_URL="https://dionkenzy0.systeme.io/d5a5ed81";
+const PILLARS=[
+{name:"Traffic & Visibility",fix:"Build a measurable acquisition system: connect campaign tracking, define channel targets, and publish consistent search and social content."},
+{name:"Brand & Social Proof",fix:"Create a connected brand trust system: link active social channels, publish proof-led content, and make customer reviews easy to find."},
+{name:"Conversion Experience",fix:"Improve the conversion journey: clarify the offer, strengthen product or service pages, simplify calls to action, and test the mobile experience."},
+{name:"Lead Response & Follow-Up",fix:"Implement a lead-response workflow: capture enquiries centrally, trigger immediate acknowledgement, assign follow-up ownership, and track response times."},
+{name:"CRM & Automation",fix:"Connect a CRM and automated follow-up system: centralise lead records, segment enquiries, schedule follow-ups, and monitor pipeline stages."},
+{name:"Retention & Client Experience",fix:"Build a retention system: collect customer feedback, automate review requests, provide a clear client portal or account area, and schedule repeat engagement."}
+];
+const SIGNALS=[
+{key:"facebookPixel",name:"Meta / Facebook Pixel",terms:["fbq(","connect.facebook.net"]},
+{key:"googleTag",name:"Google Tag",terms:["gtag(","googletagmanager.com"]},
+{key:"schema",name:"AI Search Schema",terms:["schema.org","application/ld+json"]},
+{key:"chat",name:"Live Chat / WhatsApp",terms:["intercom","crisp.chat","tawk.to","tidio","drift","wa.me","whatsapp","livechat"]},
+{key:"social",name:"Social Links",terms:["instagram.com","tiktok.com","youtube.com","linkedin.com","x.com"]},
+{key:"form",name:"Lead Capture Form",terms:["<form","email","subscribe","tel"]},
+{key:"crm",name:"CRM / Auto Follow-Up",terms:["leadconnector","gohighlevel","hubspot","activecampaign","klaviyo","mailchimp","systeme.io","convertkit"]},
+{key:"portal",name:"Client Onboarding Portal",terms:["/login","/portal","/account","/dashboard"]},
+{key:"reviews",name:"Review / Retention Widget",terms:["trustpilot","yotpo","stamped.io","judge.me","reviews.io"]}
+];
+const $=id=>document.getElementById(id);
+let scanData=null,playerStart=0,playerElapsed=0,playerTimer=null,playing=false,voiceEnabled=false;
+function log(message,type="ok"){const terminal=$("terminal");const prefix=type==="error"?"[WARN]":type==="dim"?"[INFO]":"[OK]";terminal.textContent+=`${new Date().toLocaleTimeString()} ${prefix} ${message}\n`;terminal.scrollTop=terminal.scrollHeight;}
+function normalizeUrl(value){let raw=value.trim();if(!raw)return "";if(!/^https?:\/\//i.test(raw))raw="https://"+raw;const parsed=new URL(raw);if(!["http:","https:"].includes(parsed.protocol))throw new Error("Only HTTP and HTTPS website addresses are supported.");return parsed.href;}
+function containsAny(html,terms){return terms.some(term=>html.includes(term));}
+function scanHtml(html){const lower=String(html||"").toLowerCase(),found={};for(const signal of SIGNALS){if(signal.key==="form"){found.form=lower.includes("<form")&&["email","subscribe","tel"].some(term=>lower.includes(term));}else{found[signal.key]=containsAny(lower,signal.terms);}}return found;}
+function safeHost(url){try{return new URL(url).hostname.replace(/^www\./,"");}catch{return url;}}
+async function fetchWithTimeout(url,options={},timeout=15000){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeout);try{return await fetch(url,{...options,signal:controller.signal,cache:"no-store"});}finally{clearTimeout(timer);}}
+async function getMicrolink(url){const endpoint="https://api.microlink.io/?url="+encodeURIComponent(url)+"&screenshot=true&meta=true",start=performance.now();try{const response=await fetchWithTimeout(endpoint,{},18000);if(!response.ok)throw new Error("Microlink HTTP "+response.status);const json=await response.json();if(json.status!=="success"||!json.data)throw new Error("Microlink returned no scan data");return {screenshot:json.data.screenshot&&json.data.screenshot.url?json.data.screenshot.url:"",seconds:((performance.now()-start)/1000).toFixed(2),title:json.data.title||""};}catch(error){return {screenshot:"",seconds:null,title:"",error:error.message};}}
+async function getHtml(url){const proxyOne="https://corsproxy.io/?"+encodeURIComponent(url);try{log("Requesting website HTML through primary public proxy...");const response=await fetchWithTimeout(proxyOne,{},16000);if(!response.ok)throw new Error("Primary proxy HTTP "+response.status);const html=await response.text();if(!html||html.length<30)throw new Error("Primary proxy returned insufficient HTML");return {html,source:"primary proxy"};}catch(firstError){log("Primary proxy unavailable ("+firstError.message+"). Trying fallback...","error");}const proxyTwo="https://api.allorigins.win/get?url="+encodeURIComponent(url);try{const response=await fetchWithTimeout(proxyTwo,{},16000);if(!response.ok)throw new Error("Fallback proxy HTTP "+response.status);const data=await response.json();if(!data||typeof data.contents!=="string"||data.contents.length<30)throw new Error("Fallback returned insufficient HTML");return {html:data.contents,source:"fallback proxy"};}catch(secondError){return {html:"",source:"unavailable",error:secondError.message};}}
+function scoreSite(signals,socialPresent,responseType){const responsePoints={fast:45,medium:20,slow:5}[responseType]||5;const score=[(signals.googleTag?35:0)+(signals.facebookPixel?30:0)+(socialPresent?25:0)+(signals.schema?10:0),(socialPresent?25:0)+(signals.social?45:0)+(signals.reviews?20:0)+(signals.schema?10:0),(signals.form?35:0)+(signals.chat?25:0)+(signals.schema?15:0)+(signals.reviews?15:0)+(signals.googleTag?10:0),responsePoints+(signals.chat?25:0)+(signals.form?20:0)+(signals.crm?10:0),(signals.crm?55:0)+(signals.form?15:0)+(signals.chat?10:0)+(signals.googleTag?10:0)+(signals.facebookPixel?10:0),(signals.reviews?45:0)+(signals.portal?30:0)+(signals.crm?15:0)+(signals.chat?10:0)];return score.map(value=>Math.min(100,Math.max(0,Math.round(value))));}
+function totalScore(scores){return Math.round(scores.reduce((a,b)=>a+b,0)/scores.length);}
+function weakestIndex(scores){return scores.reduce((min,value,index)=>value<scores[min]?index:min,0);}
+function money(value){return new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0}).format(value);}
+function renderTechBadges(signals){const keys=["facebookPixel","googleTag","schema","chat","crm"];$("techBadges").innerHTML=keys.map(key=>{const signal=SIGNALS.find(s=>s.key===key),active=!!signals[key];return `<div class="tech"><span>${signal.name}</span><b class="${active?"active-tag":"missing-tag"}">${active?"ACTIVE":"MISSING"}</b></div>`;}).join("");}
+function renderScores(scores){$("scoreGrid").innerHTML=scores.map((score,index)=>`<div class="score-item"><small>${PILLARS[index].name}</small><strong class="${score<40?"red":score<70?"":"green"}">${score}</strong><div class="bar"><i style="width:${score}%"></i></div></div>`).join("");}
+function renderComparison(userScores,competitor){const box=$("comparison");if(!competitor){box.innerHTML=`<p class="note">No competitor URL entered. Add a competitor website on your next scan to compare detected infrastructure.</p>`;return;}const userTotal=totalScore(userScores),compTotal=competitor.score;box.innerHTML=`<h3>Your Score vs. Competitor Score</h3><div class="compare-row"><b>Your score</b><div class="bar"><i style="width:${userTotal}%"></i></div><b>${userTotal}</b></div><div class="compare-row"><b>Competitor</b><div class="bar"><i style="width:${compTotal}%;background:var(--green)"></i></div><b>${compTotal}</b></div><p class="note">${safeHost(competitor.url)} · ${competitor.score}/100 heuristic score</p><p class="note">${competitor.missing.length?"Competitor signals detected that your scan did not detect: "+competitor.missing.join(", ")+".":"No additional competitor signals were detected from the available HTML."}</p>`;}
+function setScene(index){document.querySelectorAll(".scene").forEach((scene,i)=>scene.classList.toggle("active",i===index));document.querySelectorAll(".tab").forEach((tab,i)=>tab.classList.toggle("active",i===index));if(voiceEnabled)speakScene(index);}
+function sceneText(index){if(!scanData)return "";const d=scanData;if(index===0)return `Your website scan is complete. ${d.activeSignals.length} of 9 technology signals were detected.`;if(index===1)return `Your overall score is ${d.overall} out of 100. Your weakest pillar is ${PILLARS[d.weakest].name}, scoring ${d.scores[d.weakest]}.`;if(index===2)return `Your modelled monthly revenue exposure is ${money(d.monthlyLeak)}, with an annualised estimate of ${money(d.annualLeak)}. This is an illustrative estimate, not a verified loss.`;return `Your prescribed system is: ${PILLARS[d.weakest].fix}`;}
+function speakScene(index){if(!( "speechSynthesis" in window))return;window.speechSynthesis.cancel();if(voiceEnabled){const utterance=new SpeechSynthesisUtterance(sceneText(index));utterance.rate=1;utterance.pitch=1;window.speechSynthesis.speak(utterance);}}
+function updatePlayer(){const elapsed=Math.min(24,(performance.now()-playerStart)/1000);playerElapsed=elapsed;$("progress").style.width=(elapsed/24*100)+"%";const seconds=Math.floor(elapsed);$("timer").textContent=`0:${String(seconds).padStart(2,"0")} / 0:24`;const scene=Math.min(3,Math.floor(elapsed/6)),current=document.querySelector(".scene.active");if(!current||Number(current.dataset.scene)!==scene)setScene(scene);if(elapsed>=24){stopPlayer();$("progress").style.width="100%";$("timer").textContent="0:24 / 0:24";setScene(3);}}
+function stopPlayer(){if(playerTimer)clearInterval(playerTimer);playerTimer=null;playing=false;$("pauseBtn").textContent="Play";}
+function playPlayer(){if(playing)return;if(playerElapsed>=24)playerElapsed=0;playerStart=performance.now()-playerElapsed*1000;playing=true;$("pauseBtn").textContent="Pause";playerTimer=setInterval(updatePlayer,100);}
+function renderResults(data){scanData=data;$("results").style.display="block";$("overallScore").textContent=data.overall+"/100";$("competitorScore").textContent=data.competitor?data.competitor.score+"/100":"N/A";$("weakestName").textContent=PILLARS[data.weakest].name;$("criticalText").textContent=PILLARS[data.weakest].name+" — "+data.scores[data.weakest]+"/100";$("monthlyLeak").textContent=money(data.monthlyLeak);$("annualLeak").textContent=money(data.annualLeak);$("prescription").textContent=PILLARS[data.weakest].fix;$("scene1copy").textContent=`${data.host} · ${data.activeSignals.length} of 9 technology signals detected.`;renderTechBadges(data.signals);renderScores(data.scores);renderComparison(data.scores,data.competitor);const shot=$("siteShot");if(data.screenshot){shot.src=data.screenshot;shot.classList.remove("hidden");shot.onerror=()=>shot.classList.add("hidden");}else{shot.classList.add("hidden");}const message=["Hello, I reviewed my Ziroq AI X-Ray.","Website: "+data.url,"Social handle: "+(data.social||"Not provided"),"Competitor: "+(data.competitor?data.competitor.url:"Not provided"),"Weakest pillar: "+PILLARS[data.weakest].name+" ("+data.scores[data.weakest]+"/100)","Modelled monthly revenue exposure: "+money(data.monthlyLeak),"Annualised estimate: "+money(data.annualLeak),"Prescribed fix: "+PILLARS[data.weakest].fix].join("\n");$("whatsappBtn").href="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message);$("emailBtn").href=EMAIL_PAGE_URL;$("results").scrollIntoView({behavior:"smooth",block:"start"});playerElapsed=0;setScene(0);playPlayer();}
+async function scanOne(url,label,socialPresent,responseType){log("Starting "+label+" scan: "+safeHost(url));log("Requesting mobile screenshot and response timing...");const meta=await getMicrolink(url);if(meta.error)log(label+" screenshot service unavailable: "+meta.error,"error");else log(label+" screenshot request completed in "+meta.seconds+" seconds.");log("Inspecting publicly detectable website technology...");const result=await getHtml(url);let signals=scanHtml(result.html);if(!result.html){log(label+" HTML scan unavailable. Using conservative missing-signal defaults.","error");signals=scanHtml("");}else{log(label+" HTML retrieved through "+result.source+".");}const scores=scoreSite(signals,socialPresent,responseType);return {url,host:safeHost(url),signals,scores,score:totalScore(scores),screenshot:meta.screenshot,seconds:meta.seconds,htmlAvailable:!!result.html};}
+$("scanForm").addEventListener("submit",async event=>{event.preventDefault();if(playerTimer)stopPlayer();if("speechSynthesis" in window)window.speechSynthesis.cancel();const button=$("runBtn");button.disabled=true;button.textContent="SCANNING...";$("terminalCard").classList.remove("hidden");$("results").style.display="none";$("terminal").textContent="";$("scanStatus").textContent="Running live website diagnostics...";$("terminalCard").scrollIntoView({behavior:"smooth",block:"start"});try{const url=normalizeUrl($("website").value),competitorRaw=$("competitor").value.trim(),competitorUrl=competitorRaw?normalizeUrl(competitorRaw):"",social=$("social").value.trim(),revenue=Math.max(0,Number($("revenue").value)||0),responseType=$("response").value;log("Validating submitted business information...");log("Target website: "+url);if(competitorUrl)log("Competitor website: "+competitorUrl);log("Monthly revenue input: "+money(revenue));log("Social handle: "+(social||"Not provided"));const user=await scanOne(url,"Business",!!social,responseType);let competitor=null;if(competitorUrl){log("Beginning competitor scan...");competitor=await scanOne(competitorUrl,"Competitor",false,"slow");competitor.missing=SIGNALS.filter(signal=>competitor.signals[signal.key]&&!user.signals[signal.key]).map(signal=>signal.name);log("Competitor comparison completed.");}const scores=user.scores,weakest=weakestIndex(scores),weakestScore=scores[weakest],monthlyLeak=Math.round(revenue*Math.max(.15,((100-weakestScore)/100)*.45)),annualLeak=monthlyLeak*12,activeSignals=SIGNALS.filter(signal=>user.signals[signal.key]).map(signal=>signal.name);log("Calculating six pillar scores...");log("Identifying the lowest-scoring pillar: "+PILLARS[weakest].name);log("Calculating illustrative revenue exposure...");log("Scan complete. Preparing executive briefing.");$("scanStatus").textContent="Diagnostics complete";renderResults({url,host:user.host,social,signals:user.signals,scores,overall:totalScore(scores),weakest,weakestScore,monthlyLeak,annualLeak,activeSignals,screenshot:user.screenshot,seconds:user.seconds,competitor});}catch(error){log("Unable to complete scan: "+error.message,"error");$("scanStatus").textContent="Scan could not be completed";alert("Please check the website URL and try again. "+error.message);}finally{button.disabled=false;button.textContent="RUN COMPETITIVE 6-PILLAR X-RAY →";}});
+document.querySelectorAll(".tab").forEach(tab=>{tab.addEventListener("click",()=>{const index=Number(tab.dataset.tab);setScene(index);playerElapsed=index*6;if(playing)playerStart=performance.now()-playerElapsed*1000;$("progress").style.width=(playerElapsed/24*100)+"%";$("timer").textContent=`0:${String(Math.floor(playerElapsed)).padStart(2,"0")} / 0:24`;});});
+$("replayBtn").addEventListener("click",()=>{if(!scanData)return;stopPlayer();playerElapsed=0;setScene(0);$("progress").style.width="0%";$("timer").textContent="0:00 / 0:24";playPlayer();});
+$("pauseBtn").addEventListener("click",()=>{if(!scanData)return;if(playing){playerElapsed=Math.min(24,(performance.now()-playerStart)/1000);stopPlayer();}else{playPlayer();}});
+$("voiceBtn").addEventListener("click",()=>{voiceEnabled=!voiceEnabled;$("voiceBtn").textContent="Voiceover: "+(voiceEnabled?"ON":"OFF");if(!voiceEnabled&&"speechSynthesis" in window){window.speechSynthesis.cancel();}else{const active=document.querySelector(".scene.active");speakScene(active?Number(active.dataset.scene):0);}});
+</script>
+</body>
+</html>
