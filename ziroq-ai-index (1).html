@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070B14">
+  <title>Ziroq AI — Autonomous 6-Pillar Business Leak X-Ray</title>
+  <style>
+    :root {
+      --bg:#070B14; --card:#0F1624; --card2:#121D2D; --cyan:#00E5FF;
+      --red:#FF3B30; --green:#25D366; --text:#EAF2FF; --muted:#8391A8;
+      --line:#243247; --font:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);min-height:100vh}
+    button,input{font:inherit}
+    button{cursor:pointer}
+    .shell{width:min(100% - 30px,1040px);margin:0 auto;padding:30px 0 55px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:30px;flex-wrap:wrap}
+    .brand{font-size:24px;font-weight:900;letter-spacing:2px}
+    .brand span{color:var(--cyan)}
+    .badge{font:700 10px var(--mono);letter-spacing:1.2px;color:var(--cyan);border:1px solid #00E5FF55;padding:8px 10px;border-radius:4px;background:#00E5FF0B}
+    .eyebrow{font:700 10px var(--mono);letter-spacing:2px;color:var(--cyan);text-transform:uppercase}
+    h1{font-size:clamp(27px,5vw,43px);line-height:1.12;letter-spacing:-1.5px;margin:12px 0}
+    h1 span{color:var(--cyan)}
+    .intro{color:var(--muted);font-size:14px;line-height:1.7;max-width:680px;margin:0 0 26px}
+    .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:18px}
+    .panel-title{font-size:13px;font-weight:800;letter-spacing:.4px;margin:0 0 17px}
+    .form-grid{display:grid;grid-template-columns:1fr;gap:15px}
+    label{display:block;font:700 10px var(--mono);color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+    input{width:100%;background:#080F1B;border:1px solid var(--line);border-radius:7px;padding:14px;color:var(--text);outline:none}
+    input:focus{border-color:var(--cyan);box-shadow:0 0 0 2px #00E5FF18}
+    .primary{width:100%;border:0;border-radius:7px;padding:16px 18px;background:var(--cyan);color:#041018;font-size:12px;font-weight:900;letter-spacing:.7px;transition:.2s}
+    .primary:hover{filter:brightness(1.1);transform:translateY(-1px)}
+    .primary:disabled{opacity:.5;cursor:wait;transform:none}
+    .fineprint{font-size:10px;line-height:1.6;color:var(--muted);margin:12px 0 0}
+    .terminal{background:#050A11;border:1px solid #1C3044;border-radius:8px;padding:15px;min-height:130px;max-height:220px;overflow:auto;font:11px/1.8 var(--mono);color:#A5B8CC}
+    .terminal .good{color:var(--green)}.terminal .warn{color:#FFC857}.terminal .bad{color:var(--red)}.terminal .cyan{color:var(--cyan)}
+    .hidden{display:none!important}
+    .result-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+    .result-head h2{font-size:17px;margin:0}
+    .coverage{font:10px var(--mono);color:var(--muted)}
+    .player{overflow:hidden;background:#050A11;border:1px solid #26384D;border-radius:12px}
+    .player-top{display:flex;align-items:center;justify-content:space-between;padding:13px 15px;border-bottom:1px solid #223047;gap:10px}
+    .player-label{font:700 10px var(--mono);letter-spacing:1px;color:var(--cyan)}
+    .timer{font:12px var(--mono);color:#C1CDDA}
+    .progress-track{height:3px;background:#1C2A3B}
+    .progress-bar{height:100%;width:0;background:var(--cyan);transition:width .1s linear}
+    .scene-stage{min-height:390px;padding:18px;display:flex;flex-direction:column;justify-content:center}
+    .scene{display:none;animation:fade .25s ease}
+    .scene.active{display:block}
+    @keyframes fade{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
+    .scene-kicker{font:700 10px var(--mono);letter-spacing:1.5px;color:var(--cyan);margin-bottom:12px}
+    .scene h3{font-size:clamp(21px,4vw,30px);line-height:1.2;margin:0 0 12px}
+    .scene p{font-size:13px;color:var(--muted);line-height:1.65;margin:0 0 15px}
+    .scene-grid{display:grid;grid-template-columns:1fr;gap:12px}
+    .screenshot-wrap{position:relative;min-height:180px;background:#0B1422;border:1px solid #26384D;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+    .screenshot-wrap img{display:block;width:100%;height:220px;object-fit:contain;background:#08101B}
+    .screenshot-placeholder{font:11px var(--mono);text-align:center;color:var(--muted);padding:25px}
+    .speed-warning{position:absolute;top:10px;left:10px;background:#FF3B30E8;color:white;border-radius:4px;padding:7px 9px;font:800 9px var(--mono);letter-spacing:.5px}
+    .metric-box{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:12px}
+    .metric-label{font:10px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.8px}
+    .metric-value{font-size:22px;font-weight:900;margin-top:5px}
+    .status-list{display:grid;gap:8px}
+    .status-row{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:11px}
+    .status{font:800 9px var(--mono);letter-spacing:.7px;white-space:nowrap}
+    .status.active{color:var(--green)}.status.missing{color:var(--red)}.status.unknown{color:#FFC857}
+    .score-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .score-card{background:var(--card);border:1px solid var(--line);padding:12px;border-radius:7px;min-width:0}
+    .score-card.weak{border-color:var(--red);background:#FF3B3012}
+    .score-name{font-size:10px;line-height:1.4;color:#C6D3E3;min-height:29px}
+    .score-number{font-size:24px;font-weight:900;margin:5px 0}
+    .score-card.weak .score-number{color:var(--red)}
+    .score-track{height:4px;background:#273449;border-radius:10px;overflow:hidden}
+    .score-fill{height:100%;background:var(--cyan)}
+    .score-card.weak .score-fill{background:var(--red)}
+    .weak-tag{font:800 8px var(--mono);color:var(--red);margin-top:7px}
+    .leak-card{background:#170D13;border:1px solid #762923;border-radius:9px;padding:18px;margin:14px 0}
+    .leak-label{font:700 10px var(--mono);color:#FF8F86;letter-spacing:1px;text-transform:uppercase}
+    .leak-value{color:var(--red);font-size:clamp(29px,7vw,48px);font-weight:950;letter-spacing:-1.5px;margin:7px 0}
+    .annual{font-size:20px;color:#FF8F86;font-weight:800}
+    .fix-box{background:#071A22;border:1px solid #006476;border-radius:8px;padding:16px}
+    .fix-box h4{color:var(--cyan);font-size:12px;margin:0 0 9px}
+    .fix-box p{color:#D2E3EA;margin:0;font-size:13px}
+    .player-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 15px;border-top:1px solid #223047;flex-wrap:wrap}
+    .control-group{display:flex;gap:8px;flex-wrap:wrap}
+    .control-btn{background:#111D2C;color:#D5E1EF;border:1px solid #2A3B50;border-radius:5px;padding:8px 11px;font:700 10px var(--mono)}
+    .control-btn:hover,.control-btn.selected{border-color:var(--cyan);color:var(--cyan)}
+    .scene-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:12px}
+    .tab{background:var(--card);border:1px solid var(--line);border-radius:6px;color:var(--muted);padding:11px 5px;font:700 9px var(--mono)}
+    .tab.selected{color:var(--cyan);border-color:var(--cyan);background:#00E5FF0C}
+    .actions{display:grid;gap:10px;margin-top:15px}
+    .action{display:block;width:100%;text-align:center;text-decoration:none;padding:16px;border-radius:7px;font-size:12px;font-weight:900;letter-spacing:.3px}
+    .whatsapp{background:var(--green);color:#06130A}
+    .email{border:1px solid var(--cyan);color:var(--cyan);background:transparent}
+    .action:hover{filter:brightness(1.08)}
+    .disclaimer{font-size:10px;line-height:1.7;color:var(--muted);margin-top:15px}
+    .footer{text-align:center;color:#64738A;font:9px var(--mono);letter-spacing:.7px;margin-top:28px}
+    @media(min-width:680px){
+      .shell{width:min(100% - 48px,1040px);padding-top:42px}
+      .form-grid{grid-template-columns:1.6fr 1fr;align-items:end}
+      .form-grid .field:last-child{grid-column:1/-1}
+      .scene-grid{grid-template-columns:1.1fr .9fr}
+      .scene-stage{padding:25px;min-height:410px}
+      .score-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+      .panel{padding:24px}
+    }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="brand">ZIROQ <span>AI</span></div>
+      <div class="badge">LIVE 6-PILLAR X-RAY</div>
+    </header>
+
+    <section>
+      <div class="eyebrow">Autonomous business diagnostics</div>
+      <h1>Find the leaks.<br><span>See the system.</span></h1>
+      <p class="intro">Run a live website scan across six business infrastructure pillars. Review the detected signals, mobile diagnostics, and a modelled revenue-exposure estimate.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="scanTitle">
+      <h2 class="panel-title" id="scanTitle">01 / INITIALIZE BUSINESS SCAN</h2>
+      <form id="scanForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="website">Business website URL</label>
+            <input id="website" type="text" placeholder="yourbusiness.com" autocomplete="url" required>
+          </div>
+          <div class="field">
+            <label for="revenue">Current monthly revenue (USD)</label>
+            <input id="revenue" type="number" min="0" max="1000000000000" step="1" value="10000" required>
+          </div>
+          <div class="field">
+            <button class="primary" id="scanButton" type="submit">RUN LIVE X-RAY &amp; BRIEFING &rarr;</button>
+          </div>
+        </div>
+      </form>
+      <p class="fineprint">The target URL is sent to AllOrigins and Google PageSpeed Insights to run the requested public diagnostics. Detection is based on retrieved page content and may not identify scripts loaded dynamically after the initial HTML.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="terminalTitle">
+      <div class="result-head">
+        <h2 class="panel-title" id="terminalTitle">02 / LIVE DIAGNOSTIC TERMINAL</h2>
+        <span class="coverage" id="scanState">SYSTEM READY</span>
+      </div>
+      <div class="terminal" id="terminal" role="log" aria-live="polite">
+        <div class="cyan">ZIROQ AI DIAGNOSTIC ENVIRONMENT</div>
+        <div>Awaiting target website...</div>
+      </div>
+    </section>
+
+    <section class="hidden" id="results" aria-live="polite">
+      <div class="result-head">
+        <h2>03 / EXECUTIVE X-RAY BRIEFING</h2>
+        <span class="coverage" id="coverageLabel">SCAN COMPLETE</span>
+      </div>
+
+      <div class="player">
+        <div class="player-top">
+          <span class="player-label">ZIROQ AI / EXECUTIVE BRIEFING</span>
+          <span class="timer" id="timer">0:00 / 0:24</span>
+        </div>
+        <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+
+        <div class="scene-stage">
+          <section class="scene active" data-scene="0">
+            <div class="scene-kicker">SCENE 01 / LIVE MOBILE X-RAY</div>
+            <h3>What does your website reveal?</h3>
+            <p id="sceneUrl">Target website diagnostics.</p>
+            <div class="scene-grid">
+              <div class="screenshot-wrap">
+                <img id="mobileScreenshot" class="hidden" alt="Google PageSpeed Insights mobile screenshot">
+                <div class="screenshot-placeholder" id="screenshotPlaceholder">MOBILE CAPTURE<br>Awaiting PageSpeed screenshot...</div>
+                <div class="speed-warning" id="speedWarning">MOBILE SPEED: UNAVAILABLE</div>
+              </div>
+              <div class="status-list" id="statusList"></div>
+            </div>
+          </section>
+
+          <section class="scene" data-scene="1">
+            <div class="scene-kicker">SCENE 02 / SIX-PILLAR SCORECARD</div>
+            <h3>Infrastructure health assessment</h3>
+            <p>Scores are heuristic indicators derived from the available website signals and PageSpeed results.</p>
+            <div class="score-grid" id="scoreGrid"></div>
+          </section>
+
+          <section class="scene" data-scene="2">
+            <div class="scene-kicker">SCENE 03 / REVENUE EXPOSURE MODEL</div>
+            <h3 id="leakTitle">Your #1 Critical Revenue Leak</h3>
+            <p id="leakPillar">Weakest pillar assessment.</p>
+            <div class="leak-card">
+              <div class="leak-label">Modelled monthly revenue exposure</div>
+              <div class="leak-value" id="monthlyLeak">$0</div>
+              <div class="leak-label">Modelled annual revenue exposure</div>
+              <div class="annual" id="annualLeak">$0</div>
+            </div>
+            <p id="revenueNote">This is a formula-based estimate, not verified lost revenue.</p>
+          </section>
+
+          <section class="scene" data-scene="3">
+            <div class="scene-kicker">SCENE 04 / PRESCRIBED SYSTEM</div>
+            <h3 id="fixTitle">Ziroq AI Prescribed Fix</h3>
+            <p id="fixContext">A targeted improvement plan based on the lowest-scoring pillar.</p>
+            <div class="fix-box">
+              <h4>ZIROQ AI PRESCRIBED SYSTEM</h4>
+              <p id="prescribedFix"></p>
+            </div>
+            <p style="margin-top:15px">Start with this priority, then re-test the remaining pillars to measure improvements.</p>
+          </section>
+        </div>
+
+        <div class="player-controls">
+          <div class="control-group">
+            <button class="control-btn" id="replayButton" type="button">↻ REPLAY</button>
+            <button class="control-btn" id="voiceButton" type="button" aria-pressed="false">VOICEOVER: OFF</button>
+          </div>
+          <span class="coverage" id="playState">AUTO-ADVANCE ENABLED</span>
+        </div>
+      </div>
+
+      <nav class="scene-tabs" aria-label="Briefing scenes">
+        <button class="tab selected" data-tab="0" type="button">01 / X-RAY</button>
+        <button class="tab" data-tab="1" type="button">02 / SCORES</button>
+        <button class="tab" data-tab="2" type="button">03 / LEAK</button>
+        <button class="tab" data-tab="3" type="button">04 / FIX</button>
+      </nav>
+
+      <div class="actions">
+        <a class="action whatsapp" id="whatsappButton" href="#" target="_blank" rel="noopener noreferrer">Chat With Me on WhatsApp &rarr;</a>
+        <a class="action email" id="emailButton" href="https://dionkenzy0.systeme.io/d5a5ed81" target="_blank" rel="noopener noreferrer">Contact Me via Email &rarr;</a>
+      </div>
+
+      <p class="disclaimer">Important: The revenue-exposure figure is an illustrative model calculated from your entered revenue and the lowest heuristic pillar score. It is not an independently verified measurement of lost sales, profit, or recoverable revenue. A missing signal means it was not detected in the retrieved content; it does not prove the business lacks that capability.</p>
+    </section>
+
+    <div class="footer">ZIROQ AI · BUSINESS INFRASTRUCTURE INTELLIGENCE</div>
+  </main>
+
+  <script>
+    "use strict";
+
+    const WHATSAPP_NUMBER = "2349015161737";
+    const EMAIL_PAGE_URL = "https://dionkenzy0.systeme.io/d5a5ed81";
+    const ALL_ORIGINS_ENDPOINT = "https://api.allorigins.win/get?url=";
+    const PAGESPEED_ENDPOINT = "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=";
+
+    const $ = id => document.getElementById(id);
+    const terminal = $("terminal");
+    const scanButton = $("scanButton");
+    const scanState = $("scanState");
+    const results = $("results");
+
+    let scanData = null;
+    let timerInterval = null;
+    let elapsed = 0;
+    let voiceEnabled = false;
+    let activeScene = 0;
+
+    const pillars = [
+      {name:"Traffic & AI Visibility", fix:"Strengthen acquisition measurement and search visibility. Verify Meta Pixel and Google Tag event tracking, implement relevant structured data, and improve technical SEO so search engines can understand the business and its offers."},
+      {name:"Engagement & Trust", fix:"Build a clear trust and response path. Add an appropriate live-chat or WhatsApp contact option, connect active social profiles, and ensure the site uses HTTPS throughout the customer journey."},
+      {name:"Conversion Architecture", fix:"Prioritize the mobile conversion experience. Reduce unnecessary page weight, optimize images and scripts, improve mobile performance, and simplify the lead form so visitors can take the next step with less friction."},
+      {name:"Automated Follow-Up", fix:"Implement a consent-based lead follow-up system. Capture enquiries reliably, connect them to a suitable CRM, and create timely acknowledgement and follow-up workflows with clear opt-out controls."},
+      {name:"Client Onboarding", fix:"Create a clear post-enquiry onboarding journey. Provide appropriate next steps, secure account or portal access where needed, useful welcome information, and a consistent process for moving new clients forward."},
+      {name:"Retention & LTV Loops", fix:"Establish a customer retention system. Connect post-purchase or post-service follow-up with review requests, customer feedback, and relevant CRM lifecycle messages to encourage repeat engagement."}
+    ];
+
+    function log(message, type="") {
+      const line = document.createElement("div");
+      if (type) line.className = type;
+      line.textContent = "[" + new Date().toLocaleTimeString() + "] " + message;
+      terminal.appendChild(line);
+      terminal.scrollTop = terminal.scrollHeight;
+    }
+
+    function clamp(value,min,max) {
+      return Math.max(min,Math.min(max,value));
+    }
+
+    function average(values) {
+      if (!values.length) return 50;
+      const safe = values.map(value => value === null ? 50 : clamp(value,0,100));
+      return Math.round(safe.reduce((sum,value)=>sum+value,0)/safe.length);
+    }
+
+    function detection(html, terms) {
+      if (html === null) return null;
+      return terms.some(term => html.includes(term));
+    }
+
+    function normalizeWebsite(raw) {
+      let value = raw.trim();
+      if (!/^https?:\/\//i.test(value)) value = "https://" + value;
+
+      const parsed = new URL(value);
+      if (!["http:","https:"].includes(parsed.protocol)) throw new Error("Only HTTP and HTTPS website addresses are supported.");
+      if (!parsed.hostname || !parsed.hostname.includes(".")) throw new Error("Enter a valid public website domain.");
+      if (parsed.username || parsed.password) throw new Error("Website addresses containing credentials are not supported.");
+
+      const host = parsed.hostname.toLowerCase();
+      const privateHost = host === "localhost" ||
+        host.endsWith(".localhost") || host.endsWith(".local") ||
+        /^127\./.test(host) || /^10\./.test(host) ||
+        /^192\.168\./.test(host) || /^169\.254\./.test(host) ||
+        /^172\.(1[6-9]|2\d|3[01])\./.test(host) ||
+        host === "0.0.0.0" || host === "::1";
+
+      if (privateHost) throw new Error("Private and local network addresses cannot be scanned.");
+      return parsed.href;
+    }
+
+    async function fetchWithTimeout(url, timeoutMs=25000) {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        return await fetch(url,{signal:controller.signal,cache:"no-store"});
+      } finally {
+        clearTimeout(timeout);
+      }
+    }
+
+    async function scanPageHtml(url) {
+      const endpoint = ALL_ORIGINS_ENDPOINT + encodeURIComponent(url);
+      const response = await fetchWithTimeout(endpoint);
+      if (!response.ok) throw new Error("HTML proxy returned HTTP " + response.status);
+      const payload = await response.json();
+      if (typeof payload.contents !== "string" || !payload.contents.trim()) {
+        throw new Error("HTML content was unavailable from the proxy.");
+      }
+
+      const html = payload.contents.toLowerCase();
+      const formMatches = html.match(/<form\b[\s\S]*?<\/form>/g) || [];
+      const formFound = formMatches.some(form =>
+        /(email|subscribe|tel)/i.test(form)
+      ) || (html.includes("<form") && /(email|subscribe|tel)/i.test(html));
+
+      return {
+        metaPixel:detection(html,["fbq(","connect.facebook.net"]),
+        googleTag:detection(html,["gtag(","googletagmanager.com"]),
+        aiSchema:detection(html,["schema.org","application/ld+json"]),
+        chat:detection(html,["intercom","crisp.chat","tawk.to","tidio","drift","wa.me","whatsapp","livechat"]),
+        social:detection(html,["instagram.com","tiktok.com","youtube.com","linkedin.com","x.com"]),
+        leadForm:formFound,
+        crm:detection(html,["leadconnector","gohighlevel","hubspot","activecampaign","klaviyo","mailchimp","systeme.io","convertkit"]),
+        portal:detection(html,["/login","/portal","/account","/dashboard"]),
+        reviews:detection(html,["trustpilot","yotpo","stamped.io","judge.me","reviews.io"])
+      };
+    }
+
+    async function scanPageSpeed(url) {
+      const endpoint = PAGESPEED_ENDPOINT + encodeURIComponent(url) + "&strategy=mobile";
+      const response = await fetchWithTimeout(endpoint,45000);
+      if (!response.ok) throw new Error("PageSpeed returned HTTP " + response.status);
+
+      const payload = await response.json();
+      const lighthouse = payload.lighthouseResult;
+      if (!lighthouse) throw new Error("Lighthouse diagnostics were not included in the response.");
+
+      const performance = lighthouse.categories?.performance?.score;
+      const seo = lighthouse.categories?.seo?.score;
+      const speedMs = lighthouse.audits?.["speed-index"]?.numericValue;
+      const screenshot = lighthouse.audits?.["final-screenshot"]?.details?.data;
+
+      return {
+        performance:typeof performance === "number" ? Math.round(performance*100) : null,
+        seo:typeof seo === "number" ? Math.round(seo*100) : null,
+        speedSeconds:typeof speedMs === "number" ? speedMs/1000 : null,
+        screenshot:typeof screenshot === "string" && screenshot.startsWith("data:image/") ? screenshot : null
+      };
+    }
+
+    function speedScore(seconds) {
+      if (seconds === null) return null;
+      return clamp(Math.round((8-seconds)/5*100),0,100);
+    }
+
+    function buildResults(url,revenue,signals,psi) {
+      const secure = url.startsWith("https://");
+      const scores = [
+        average([signals.metaPixel === null ? null : signals.metaPixel ? 100 : 0,
+                 signals.googleTag === null ? null : signals.googleTag ? 100 : 0,
+                 signals.aiSchema === null ? null : signals.aiSchema ? 100 : 0,
+                 psi.seo]),
+        average([signals.chat === null ? null : signals.chat ? 100 : 0,
+                 signals.social === null ? null : signals.social ? 100 : 0,
+                 secure ? 100 : 0]),
+        average([psi.performance, speedScore(psi.speedSeconds),
+                 signals.leadForm === null ? null : signals.leadForm ? 100 : 0]),
+        average([signals.crm === null ? null : signals.crm ? 100 : 0]),
+        average([signals.portal === null ? null : signals.portal ? 100 : 0]),
+        average([signals.reviews === null ? null : signals.reviews ? 60 : 0,
+                 signals.crm === null ? null : signals.crm ? 40 : 0])
+      ];
+
+      const weakestIndex = scores.indexOf(Math.min(...scores));
+      const weakestScore = scores[weakestIndex];
+      const monthlyLeak = Math.round(revenue * Math.max(0.15,((100-weakestScore)/100)*0.45));
+      const annualLeak = monthlyLeak*12;
+
+      return {url,revenue,signals,psi,scores,weakestIndex,weakestScore,monthlyLeak,annualLeak,secure};
+    }
+
+    function money(value) {
+      return new Intl.NumberFormat("en-US",{
+        style:"currency",currency:"USD",maximumFractionDigits:0
+      }).format(value);
+    }
+
+    function statusMarkup(name,value) {
+      let text,status;
+      if (value === null) { text="UNVERIFIED";status="unknown"; }
+      else if (value) { text="ACTIVE";status="active"; }
+      else { text="NOT DETECTED";status="missing"; }
+
+      return '<div class="status-row"><span>'+name+'</span><span class="status '+status+'">'+text+'</span></div>';
+    }
+
+    function renderSceneOne(data) {
+      $("sceneUrl").textContent = data.url;
+      const rows = [
+        ["Meta Pixel",data.signals.metaPixel],
+        ["Google Tag",data.signals.googleTag],
+        ["AI Schema",data.signals.aiSchema],
+        ["Chat / WhatsApp",data.signals.chat],
+        ["Lead Capture Form",data.signals.leadForm]
+      ];
+      $("statusList").innerHTML = rows.map(([name,value])=>statusMarkup(name,value)).join("");
+
+      const img = $("mobileScreenshot");
+      const placeholder = $("screenshotPlaceholder");
+      if (data.psi.screenshot) {
+        img.src = data.psi.screenshot;
+        img.classList.remove("hidden");
+        placeholder.classList.add("hidden");
+      } else {
+        img.removeAttribute("src");
+        img.classList.add("hidden");
+        placeholder.textContent = "MOBILE CAPTURE UNAVAILABLE\nPageSpeed did not return a screenshot.";
+        placeholder.classList.remove("hidden");
+      }
+
+      const seconds = data.psi.speedSeconds;
+      $("speedWarning").textContent = seconds === null
+        ? "MOBILE SPEED: UNAVAILABLE"
+        : "SPEED INDEX: "+seconds.toFixed(2)+"s";
+    }
+
+    function renderScorecard(data) {
+      $("scoreGrid").innerHTML = data.scores.map((score,index)=>{
+        const weak = index === data.weakestIndex;
+        return '<div class="score-card '+(weak?"weak":"")+'">'+
+          '<div class="score-name">P'+(index+1)+' / '+pillars[index].name+'</div>'+
+          '<div class="score-number">'+score+'<span style="font-size:12px;color:#8291A8">/100</span></div>'+
+          '<div class="score-track"><div class="score-fill" style="width:'+score+'%"></div></div>'+
+          (weak?'<div class="weak-tag">#1 CRITICAL REVENUE LEAK</div>':'')+
+        '</div>';
+      }).join("");
+    }
+
+    function renderBriefing(data) {
+      const pillar = pillars[data.weakestIndex];
+      $("leakTitle").textContent = "#1 Critical Revenue Leak";
+      $("leakPillar").textContent = pillar.name+" scored "+data.weakestScore+"/100, the lowest of the six assessed pillars.";
+      $("monthlyLeak").textContent = money(data.monthlyLeak);
+      $("annualLeak").textContent = money(data.annualLeak);
+      $("revenueNote").textContent =
+        "Illustrative estimate based on the entered monthly revenue and the specified scoring formula. It is not a measured financial loss.";
+
+      $("fixTitle").textContent = "Ziroq AI Prescribed Fix";
+      $("fixContext").textContent = "Priority system for Pillar "+(data.weakestIndex+1)+": "+pillar.name+".";
+      $("prescribedFix").textContent = pillar.fix;
+
+      renderSceneOne(data);
+      renderScorecard(data);
+
+      const message = [
+        "Hello Ziroq AI, I have reviewed my business X-Ray.",
+        "Website: "+data.url,
+        "#1 Critical Revenue Leak: "+pillar.name,
+        "Pillar score: "+data.weakestScore+"/100",
+        "Modelled monthly revenue exposure: "+money(data.monthlyLeak),
+        "Modelled annual revenue exposure: "+money(data.annualLeak),
+        "Prescribed fix: "+pillar.fix
+      ].join("\n");
+
+      $("whatsappButton").href =
+        "https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message);
+      $("emailButton").href = EMAIL_PAGE_URL;
+
+      $("coverageLabel").textContent =
+        "HTML: "+(data.signals.metaPixel === null ? "PARTIAL" : "RETRIEVED")+
+        " / PAGESPEED: "+(data.psi.performance === null ? "PARTIAL" : "RETRIEVED");
+    }
+
+    function setScene(index) {
+      activeScene = clamp(index,0,3);
+      document.querySelectorAll(".scene").forEach((scene,i)=>{
+        scene.classList.toggle("active",i===activeScene);
+      });
+      document.querySelectorAll(".tab").forEach((tab,i)=>{
+        tab.classList.toggle("selected",i===activeScene);
+      });
+
+      if (voiceEnabled) speakScene(activeScene);
+    }
+
+    function sceneNarration(index) {
+      if (!scanData) return "";
+      const p = pillars[scanData.weakestIndex];
+      const scripts = [
+        "Scene one. Live mobile X-Ray for "+scanData.url+". Review the detected website signals and the mobile screenshot.",
+        "Scene two. Six pillar scorecard. The weakest pillar is "+p.name+", scoring "+scanData.weakestScore+" out of 100.",
+        "Scene three. The modelled monthly revenue exposure is "+money(scanData.monthlyLeak)+". The modelled annual exposure is "+money(scanData.annualLeak)+". These are estimates, not verified losses.",
+        "Scene four. Ziroq AI prescribes: "+p.fix
+      ];
+      return scripts[index];
+    }
+
+    function speakScene(index) {
+      if (!("speechSynthesis" in window) || !voiceEnabled) return;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(sceneNarration(index));
+      utterance.rate = 1;
+      utterance.pitch = 1;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function updateTimer() {
+      const seconds = Math.floor(elapsed);
+      const mins = Math.floor(seconds/60);
+      const secs = String(seconds%60).padStart(2,"0");
+      $("timer").textContent = mins+":"+secs+" / 0:24";
+      $("progressBar").style.width = (elapsed/24*100)+"%";
+
+      const nextScene = Math.min(3,Math.floor(elapsed/6));
+      if (nextScene !== activeScene) setScene(nextScene);
+    }
+
+    function stopPlayer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = null;
+    }
+
+    function startPlayer(fromStart=true) {
+      stopPlayer();
+      if (fromStart) elapsed = 0;
+      if (elapsed >= 24) elapsed = 0;
+      setScene(Math.min(3,Math.floor(elapsed/6)));
+      updateTimer();
+      $("playState").textContent = "AUTO-ADVANCE ENABLED";
+
+      timerInterval = setInterval(()=>{
+        elapsed = Math.min(24,elapsed+0.1);
+        updateTimer();
+        if (elapsed >= 24) {
+          stopPlayer();
+          $("playState").textContent = "BRIEFING COMPLETE";
+          if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        }
+      },100);
+    }
+
+    $("replayButton").addEventListener("click",()=>startPlayer(true));
+
+    $("voiceButton").addEventListener("click",()=>{
+      voiceEnabled = !voiceEnabled;
+      $("voiceButton").textContent = "VOICEOVER: "+(voiceEnabled?"ON":"OFF");
+      $("voiceButton").classList.toggle("selected",voiceEnabled);
+      $("voiceButton").setAttribute("aria-pressed",String(voiceEnabled));
+
+      if (!voiceEnabled) {
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      } else {
+        speakScene(activeScene);
+      }
+    });
+
+    document.querySelectorAll(".tab").forEach(tab=>{
+      tab.addEventListener("click",()=>{
+        const index = Number(tab.dataset.tab);
+        elapsed = index*6;
+        setScene(index);
+        if (timerInterval) startPlayer(false);
+        else updateTimer();
+      });
+    });
+
+    $("scanForm").addEventListener("submit",async event=>{
+      event.preventDefault();
+      stopPlayer();
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      results.classList.add("hidden");
+      terminal.innerHTML = "";
+      scanButton.disabled = true;
+      scanButton.textContent = "SCANNING BUSINESS SYSTEM...";
+      scanState.textContent = "INITIALIZING";
+      log("Initializing Ziroq AI diagnostic sequence.","cyan");
+
+      try {
+        const url = normalizeWebsite($("website").value);
+        const revenue = Number($("revenue").value);
+
+        if (!Number.isFinite(revenue) || revenue < 0 || revenue > 1000000000000) {
+          throw new Error("Enter a valid monthly revenue amount.");
+        }
+
+        $("website").value = url;
+        log("Target validated: "+url,"good");
+        log("Monthly revenue input: "+money(revenue),"cyan");
+
+        let signals = {
+          metaPixel:null,googleTag:null,aiSchema:null,chat:null,social:null,
+          leadForm:null,crm:null,portal:null,reviews:null
+        };
+        let psi = {performance:null,seo:null,speedSeconds:null,screenshot:null};
+        let htmlSuccess = false;
+        let psiSuccess = false;
+
+        log("Connecting to public HTML retrieval endpoint...");
+        try {
+          signals = await scanPageHtml(url);
+          htmlSuccess = true;
+          log("HTML retrieved. Scanning requested business signals.","good");
+          log("Meta Pixel: "+(signals.metaPixel?"DETECTED":"NOT DETECTED"),signals.metaPixel?"good":"warn");
+          log("Google Tag: "+(signals.googleTag?"DETECTED":"NOT DETECTED"),signals.googleTag?"good":"warn");
+          log("AI schema: "+(signals.aiSchema?"DETECTED":"NOT DETECTED"),signals.aiSchema?"good":"warn");
+          log("Chat widget: "+(signals.chat?"DETECTED":"NOT DETECTED"),signals.chat?"good":"warn");
+          log("Social links: "+(signals.social?"DETECTED":"NOT DETECTED"),signals.social?"good":"warn");
+          log("Lead form: "+(signals.leadForm?"DETECTED":"NOT DETECTED"),signals.leadForm?"good":"warn");
+          log("CRM script: "+(signals.crm?"DETECTED":"NOT DETECTED"),signals.crm?"good":"warn");
+          log("Client portal: "+(signals.portal?"DETECTED":"NOT DETECTED"),signals.portal?"good":"warn");
+          log("Review widget: "+(signals.reviews?"DETECTED":"NOT DETECTED"),signals.reviews?"good":"warn");
+        } catch(error) {
+          log("HTML retrieval unavailable: "+error.message,"warn");
+          log("HTML-based checks will be marked UNVERIFIED, not missing.","warn");
+        }
+
+        log("Requesting Google PageSpeed mobile diagnostics...");
+        try {
+          psi = await scanPageSpeed(url);
+          psiSuccess = true;
+          log("PageSpeed mobile diagnostics received.","good");
+          log("Performance score: "+(psi.performance===null?"UNAVAILABLE":psi.performance+"/100"),"cyan");
+          log("SEO score: "+(psi.seo===null?"UNAVAILABLE":psi.seo+"/100"),"cyan");
+          log("Speed Index: "+(psi.speedSeconds===null?"UNAVAILABLE":psi.speedSeconds.toFixed(2)+" seconds"),"cyan");
+          log("Mobile screenshot: "+(psi.screenshot?"RECEIVED":"NOT PROVIDED"),psi.screenshot?"good":"warn");
+        } catch(error) {
+          log("PageSpeed diagnostics unavailable: "+error.message,"warn");
+          log("Mobile performance and screenshot values will remain unverified.","warn");
+        }
+
+        log("Calculating six heuristic pillar scores...");
+        scanData = buildResults(url,revenue,signals,psi);
+        log("Lowest pillar: "+pillars[scanData.weakestIndex].name+" ("+scanData.weakestScore+"/100)","bad");
+        log("Modelled monthly exposure: "+money(scanData.monthlyLeak),"bad");
+        log("Modelled annual exposure: "+money(scanData.annualLeak),"bad");
+        log("Diagnostic sequence complete.","good");
+
+        scanState.textContent = htmlSuccess && psiSuccess ? "SCAN COMPLETE" : "PARTIAL SCAN";
+        renderBriefing(scanData);
+        results.classList.remove("hidden");
+        elapsed = 0;
+        startPlayer(true);
+        results.scrollIntoView({behavior:"smooth",block:"start"});
+      } catch(error) {
+        log("SCAN ERROR: "+error.message,"bad");
+        scanState.textContent = "SCAN FAILED";
+      } finally {
+        scanButton.disabled = false;
+        scanButton.textContent = "RUN LIVE X-RAY & BRIEFING →";
+      }
+    });
+
+    $("emailButton").href = EMAIL_PAGE_URL;
+  </script>
+</body>
+</html>
